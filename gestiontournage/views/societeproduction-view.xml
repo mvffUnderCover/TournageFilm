@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Vue en liste pour afficher toutes les maisons de production -->
+    <record id="view_maison_production_tree" model="ir.ui.view">
+        <field name="name">maisonproduction.modele.tree</field>
+        <field name="model">maisonproduction.modele</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="nombre_film"/>
+                <field name="capital"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue formulaire pour afficher les détails d'une maison de production -->
+    <record id="view_maison_production_form" model="ir.ui.view">
+        <field name="name">maisonproduction.modele.form</field>
+        <field name="model">maisonproduction.modele</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name"/>
+                    <field name="capital"/>
+                    <field name="nombre_film" readonly="1"/>
+                    <field name="film_ids"/>
+                     <tree>
+                            <field name="name" string="Nom du Film"/>
+                           
+                         </tree>  
+        
+                    
+                </group>
+               
+            </form>
+        </field>
+    </record>
+
+    <!-- Action pour afficher les maisons de production dans une vue liste -->
+    <record id="action_maison_production" model="ir.actions.act_window">
+        <field name="name">Maisons de Production</field>
+        <field name="res_model">maisonproduction.modele</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+   
+    
+</odoo>

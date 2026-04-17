@@ -1,0 +1,25 @@
+<odoo>
+    <data>
+        <!-- Main Menu for Film Management -->
+        <menuitem id="menu_film_root" name="Gestion de Films" sequence="1"/>
+        
+        <!-- Films Management -->
+        <menuitem id="menu_film" name="Gérer Films" parent="menu_film_root" action="action_film_tournage" sequence="10"/>
+
+        <!-- Locations Management -->
+        <menuitem id="menu_lieu_root" name="Lieux" parent="menu_film_root" sequence="20"/>
+        <menuitem id="menu_lieu" name="Gérer Lieux" parent="menu_lieu_root" action="action_lieu" sequence="21"/>
+
+        <!-- Production Houses Management -->
+        <menuitem id="menu_maison_production_root" name="Maisons de Production" parent="menu_film_root" sequence="30"/>
+        <menuitem id="menu_maison_production" name="Gérer Maisons de Production" parent="menu_maison_production_root" action="action_maison_production" sequence="31"/>
+
+        <!-- Shooting Management -->
+        <menuitem id="menu_tournage_root" name="Tournages" parent="menu_film_root" sequence="40"/>
+        <menuitem id="menu_tournage" name="Gérer Tournages" parent="menu_tournage_root" action="action_tournage" sequence="41"/>
+
+        <!-- Directors Management -->
+        <menuitem id="menu_realisateur_root" name="Réalisateurs" parent="menu_film_root" sequence="50"/>
+        <menuitem id="menu_realisateur" name="Gérer Réalisateurs" parent="menu_realisateur_root" action="action_realisateur" sequence="51"/>
+    </data>
+</odoo>

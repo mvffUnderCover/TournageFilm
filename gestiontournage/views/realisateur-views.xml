@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Vue en liste pour afficher tous les réalisateurs -->
+    <record id="view_realisateur_tree" model="ir.ui.view">
+        <field name="name">realisateur.modele.tree</field>
+        <field name="model">realisateur.modele</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="nombre_films"/>
+                 <field name="film_ids"/>
+                <field name="sexe"/>
+                <field name="situation_matrimoniale"/>
+                <field name="age"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue formulaire pour afficher les détails d'un réalisateur -->
+    <record id="view_realisateur_form" model="ir.ui.view">
+        <field name="name">realisateur.modeleform</field>
+        <field name="model">realisateur.modele</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name"/>
+                    <field name="sexe"/>
+                    <field name="situation_matrimoniale"/>
+                    <field name="date_naissance"/>
+                    <field name="age" />
+                    <field name="nombre_films" readonly="1"/>
+                    <field name="film_ids"/>
+                     <tree>
+                            <field name="name" string="Nom du Film"/>
+                            
+                         </tree>  
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action pour afficher les réalisateurs dans une vue liste -->
+    <record id="action_realisateur" model="ir.actions.act_window">
+        <field name="name">Réalisateurs</field>
+        <field name="res_model">realisateur.modele</field>
+        <field name="view_mode">tree,form</field>
+        
+    </record>
+    
+
+   
+</odoo>

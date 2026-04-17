@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Vue en liste pour afficher tous les lieux de tournage -->
+    <record id="view_lieu_tree" model="ir.ui.view">
+        <field name="name">lieu.modele.tree</field>
+        <field name="model">lieu.modele</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="nombre_film_tourne"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue formulaire pour afficher les détails d'un lieu de tournage -->
+    <record id="view_lieu_form" model="ir.ui.view">
+        <field name="name">lieu.modele.form</field>
+        <field name="model">lieu.modele</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name"/>
+                    <field name="nombre_film_tourne" readonly="1"/>
+                    <field name="film_ids">
+                        <tree>
+                            <field name="name" string="Nom du Film"/>
+                            <field name="date_sortie" string="Date de Sortie"/>
+                            <field name="duree" string="Durée (min)"/>
+                        </tree>  
+                    </field>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action pour afficher les lieux dans une vue liste -->
+    <record id="action_lieu" model="ir.actions.act_window">
+        <field name="name">Lieux de Tournage</field>
+        <field name="res_model">lieu.modele</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

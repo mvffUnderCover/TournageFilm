@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?> 
+<odoo>
+  <data>
+
+    <record id="view_film_tree" model="ir.ui.view">
+        <field name="name">film.modele.tree</field>
+        <field name="model">film.modele</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date_sortie"/>
+                <field name="duree"/>
+                <field name="realisateur_id"/> 
+                <field name="lieu_id"/> 
+                <field name="maison_production_id"/> 
+                <field name="type_film"/>
+                <field name="taille"/>
+                <field name="prix_vendu"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_film_form" model="ir.ui.view">
+        <field name="name">film.modele.form</field>
+        <field name="model">film.modele</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name" placeholder="Titre du film"/>
+                    <field name="date_sortie"/>
+                    <field name="duree"/>
+                    <field name="realisateur_id" options="{'no_create': True}" placeholder="Sélectionnez un réalisateur"/> <!-- Liste déroulante pour le réalisateur -->
+                    <field name="lieu_id" options="{'no_create': True}" placeholder="Sélectionnez un lieu"/> <!-- Liste déroulante pour le lieu -->
+                    <field name="maison_production_id" options="{'no_create': True}" placeholder="Sélectionnez une maison de production"/> <!-- Liste déroulante pour la maison de production -->
+                    <field name="type_film"/>
+                    <field name="taille"/>
+                    <field name="prix_vendu"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action pour ouvrir la vue des films -->
+    <record id="action_film_tournage" model="ir.actions.act_window">
+        <field name="name">Films</field>
+        <field name="res_model">film.modele</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+  </data>
+</odoo>
